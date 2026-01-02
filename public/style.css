@@ -1,0 +1,82 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ROOT for scalable sizes */
+:root {
+    --btn-bg: rgb(134, 108, 108);
+    --btn-bg-hover: rgb(155, 125, 125);
+    --btn-text: rgb(21, 2, 2);
+    --border-color: rgba(35, 2, 22, 0.6);
+}
+
+/* PAGE LAYOUT */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 16px; /* important for small devices */
+}
+
+/* CONTAINER */
+.container {
+    width: 100%;
+    max-width: 400px; /* prevents stretching on large screens */
+    text-align: center;
+}
+
+/* BUTTON */
+.player-btn {
+    width: 100%; /* full width on mobile */
+    font-size: clamp(14px, 2.5vw, 18px);
+    padding: clamp(10px, 3vw, 14px) clamp(16px, 4vw, 22px);
+
+    letter-spacing: 0.3px;
+    border: 2px solid var(--border-color);
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border-radius: 6px;
+
+    cursor: pointer;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+
+    transition: 
+        background-color 0.2s ease,
+        transform 0.1s ease;
+}
+
+/* HOVER (desktop only) */
+@media (hover: hover) {
+    .player-btn:hover {
+        background-color: var(--btn-bg-hover);
+    }
+}
+
+/* ACTIVE (touch + mouse) */
+.player-btn:active {
+    transform: scale(0.97);
+}
+
+/* TABLETS AND UP */
+@media (min-width: 600px) {
+    .player-btn {
+        width: auto; /* natural size on bigger screens */
+        min-width: 260px;
+    }
+}
+
+/* LARGE SCREENS */
+@media (min-width: 1024px) {
+    body {
+        background-color: #ececec;
+    }
+}
+
